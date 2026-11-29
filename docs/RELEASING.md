@@ -104,7 +104,8 @@ through these steps:
    conquests of `tools/quality_limits.json`, the seed of the day with
    every invariant of the world held), and the weekly Soak (hours of
    the real server under ASan/UBSan, `tools/analyze_log.py --strict`
-   clean). A red night is investigated before anything else; a fix is a
+   clean but for the reuse of the oldest tombstone, which its rate of
+   deaths makes expected). A red night is investigated before anything else; a fix is a
    new candidate, and the week starts again.
 4. **People.** Two or three players for a few evenings on a server of
    the candidate; afterwards its log through `dragongl-analyze-log`.

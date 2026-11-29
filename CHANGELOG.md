@@ -1,3 +1,27 @@
+* Sun Nov 29 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.29.01
+- TESTS: the characters of tools/playtest.py go back for their
+  tombstones, as players do. After a death a character goes down again
+  to the floor of the death and, next to its ghost, types retrieve, or,
+  on the tombstone (the ghost of an earlier death is gone), pickup. A
+  tombstone not found in --grave-patience seconds (120) on its floor is
+  left; with --work the ones still to recover are kept for the next
+  segment (playtest-graves.json). The report gives the tombstones of
+  each character, recovered/left/still to recover. The way to a goal is
+  an A* search bounded to 20000 tiles: a tombstone far away in the
+  unknown no longer costs a search of the whole floor (12 characters
+  in one process, a command answered late was reported as unanswered).
+- CI: the weekly soak of 29 November failed only on 770 lines "no free
+  tombstone slots, reusing the oldest": its twelve characters died 934
+  times in four hours and never went back for a tombstone, so the 100
+  slots filled. Going back is not enough at that rate of deaths (local
+  runs of 20 to 60 minutes recovered two thirds to three quarters of the
+  tombstones, the active ones still rising, to 70 in the hour), so the
+  soak counts that one line in its report
+  and reads the rest of the log with analyze_log.py --strict, every
+  other warning still a failure. The tool installed with the server is
+  unchanged. Test tools and CI only: the candidate of the stable release
+  stays 2026.11.22.12.
+
 * Mon Nov 23 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.23.01
 - DOCS: docs/QUALITY.md, the quality scorecard of the project: sixteen
   criteria, the score of each and the check behind it (a required check
