@@ -36,6 +36,7 @@ MAX_PENDING_PER_IP = 8    # src/server/server_conn.h
 LOGIN_TIMEOUT_S = 10      # LOGIN_TIMEOUT_MS in src/server/server_conn.h
 LOGIN_FAIL_LIMIT = 5      # src/server/server_conn.h
 READY_MARK = "Server ready!"
+TOWN_STAIRS = (150, 150)  # MAP_CENTER_X, MAP_CENTER_Y in include/map.h
 # A sanitizer build (ASan/UBSan/TSan) reports into the server log and keeps
 # running; any of these lines fails the test that owned the process.
 SANITIZER_MARKS = ("ERROR: AddressSanitizer", "WARNING: ThreadSanitizer",
@@ -936,6 +937,31 @@ class ServerTest(unittest.TestCase):
         self.assertGreaterEqual(monster["updates"] - updates, 3,
                                 "no updates of the monster for a player standing still")
         self.assertEqual(hero.position, (hx, hy))
+
+    def test_the_monsters_of_a_new_floor_reach_the_player(self):
+        """Issue #31, the stairs: the creatures around the arrival were sent
+        before the player's own state on the new floor, so the client, which
+        keeps the creatures of its own floor only, dropped them, and the
+        server never sent them in full again."""
+        hero = self.player("walker")
+        hero.pump(0.5)
+        sx, sy = TOWN_STAIRS
+        for _ in range(40):
+            if hero.floor_id:
+                break
+            x, y = hero.position
+            if (x, y) == (sx, sy):
+                step = (1, 0)  # a step off the stairs, then back onto them
+            else:
+                dx = (sx > x) - (sx < x)
+                step = (dx, 0) if dx else (0, (sy > y) - (sy < y))
+            hero.move(*step)
+            hero.pump(0.3)
+        self.assertEqual(hero.floor_id, 1, "the stairs of the town did not lead to floor 1")
+        hero.pump(1.0)
+        monsters = [e for e in hero.others.values()
+                    if not e["is_player"] and not e["is_tombstone"]]
+        self.assertTrue(monsters, "no creature of floor 1 known to the player after the stairs")
 
     def test_ipv4_clients_are_logged_as_ipv4(self):
         """The listening socket is dual-stack: an IPv4 peer must still be

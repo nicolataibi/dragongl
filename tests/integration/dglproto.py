@@ -150,7 +150,9 @@ class Client:
         self.combat_events = []  # (kind, entity_id, amount)
         # The other entities, as the real client keeps them: id -> {x, y,
         # hp, is_player, is_tombstone, updates}. A full MSG_STATE adds one
-        # (hp <= 0 removes it); MSG_ENTITY_UPDATE moves the known ones only.
+        # of the floor the client knows it is on (hp <= 0 removes it), and
+        # a new floor in the own MSG_STATE forgets them all;
+        # MSG_ENTITY_UPDATE moves the known ones only.
         self.others = {}
 
     # --- sending ---------------------------------------------------------
@@ -245,8 +247,12 @@ class Client:
                 self.is_new = bool(m["is_new"])
             elif msg_type == MSG_STATE:
                 if m["entity_id"] == self.entity_id:
+                    if m["floor_id"] != self.floor_id:
+                        self.others = {}
                     self.position = (m["x"], m["y"])
                     self.floor_id = m["floor_id"]
+                elif m["floor_id"] != self.floor_id:
+                    pass  # src/client/net_thread.c: not of the floor it is on
                 elif m["hp"] <= 0:
                     self.others.pop(m["entity_id"], None)
                 else:

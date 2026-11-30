@@ -18,6 +18,7 @@
  */
 
 #include "game.h"
+#include "dragongl_config.h"
 #include "wire.h"
 #include "server_conn.h"
 #include "server_options.h"
@@ -501,7 +502,7 @@ int main(int argc, char **argv) {
     /*Before anything else: even a world loaded from disk must not roll its
    * dice on the default seed.*/
     seed_game_rng();
-    server_log("SYS", "Starting Dragon GL Server...");
+    server_log("SYS", "Starting Dragon GL Server %s...", DRAGONGL_VERSION);
     server_log("SYS", "Data directory (read-only): %s", game->data_dir);
     server_log("SYS", "State directory: %s", persist_state_dir());
     server_log("SYS", "TLS certificate: %s", server_tls_cert_path());
