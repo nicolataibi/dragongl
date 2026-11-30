@@ -50,7 +50,7 @@ entries; CI runs it on every push, the spec runs it in `%check`.
    with another version publishes nothing.
 
 5. COPR builds the packages of the repository
-   (`dnf copr enable nicolataibi/dragongl`) from the same tag, either with
+   (`dnf copr enable ntaibi/dragon-gl`) from the same tag, either with
    its rpkg/rpmautospec method on `dragongl.spec`, or with the *make srpm*
    method, which runs `.copr/Makefile` (it calls `tools/release.sh
    --srpm`). With a webhook from GitHub to COPR this needs no action.

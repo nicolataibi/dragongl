@@ -5,7 +5,7 @@
 [![Assets: CC BY 4.0](https://img.shields.io/badge/Assets-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Language: C11](https://img.shields.io/badge/Language-C11-blue.svg)](CMakeLists.txt)
 [![Graphics](https://img.shields.io/badge/Graphics-Vulkan%201.3-orange.svg)](shaders/)
-[![Platform](https://img.shields.io/badge/Platform-Fedora%20Linux-blue?logo=fedora)](https://copr.fedorainfracloud.org/coprs/nicolataibi/dragongl/)
+[![Platform](https://img.shields.io/badge/Platform-Fedora%20Linux-blue?logo=fedora)](https://copr.fedorainfracloud.org/coprs/ntaibi/dragon-gl/)
 
 > **Multi-User Client-Server 3D RPG Engine — Vulkan**
 
@@ -104,7 +104,7 @@ Pre-built RPM packages for Fedora are available through Fedora COPR:
 
 ```bash
 # 1. Enable the COPR repository
-sudo dnf copr enable nicolataibi/dragongl
+sudo dnf copr enable ntaibi/dragon-gl
 
 # 2. Client, or server host (pulls in dragongl-data)
 sudo dnf install dragongl
