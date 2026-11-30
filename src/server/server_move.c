@@ -254,9 +254,12 @@ void player_move(Client *c, const MsgMove *m, Client *clients, Game *game) {
     }
 
     /*The state goes out even after a blocked step: an attack can end a
-   * fight, and the NPC positions would otherwise stay a tick behind.*/
-    broadcast_nearby_entities(c, game);
+   * fight, and the NPC positions would otherwise stay a tick behind.
+   * The player's own state first: after the stairs the client keeps the
+   * creatures of its own floor only, so the ones of the new floor sent
+   * before it were dropped, and never sent in full again (#31).*/
     send_detailed_state(game, c);
+    broadcast_nearby_entities(c, game);
     broadcast_player_state(game, c);
     /*Tile events and traps can change the floor (stairs, teleports).*/
     if (c->x != old_x || c->y != old_y || c->floor_id != old_floor) {
