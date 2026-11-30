@@ -2,6 +2,8 @@
 - DOCS: the COPR project is ntaibi/dragon-gl: README.md (the badge and
   the dnf command), INSTALL.md and docs/RELEASING.md named a project
   nicolataibi/dragongl, which does not exist. Documentation only.
+- notes.md, a draft of the notes of the release 2026.11.22.12 committed
+  by mistake with the change above, is removed.
 
 * Mon Nov 30 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.30.03
 - FIX: down the stairs, the creatures around the arrival stayed unseen
