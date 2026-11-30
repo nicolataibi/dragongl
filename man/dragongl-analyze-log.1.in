@@ -35,6 +35,9 @@ starts, clean shutdowns, autosaves and the last \fB[PERF]\fR line.
 .TP
 .B \-\-strict
 Exit with status 1 when the log shows a problem (a cron job, a CI step).
+An input with no line of a server log is one: \fBjournalctl\fR run without
+the rights to read the system journal, or a server started by hand, whose
+log went to its terminal.
 Without it the report is all and the status is 0.
 .SH EXAMPLES
 .TP

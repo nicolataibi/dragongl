@@ -898,6 +898,45 @@ class ServerTest(unittest.TestCase):
             dm.pump(0.1)
         self.assertIn((8, dm.entity_id, 2), dm.combat_events)  # COMBAT_EV_LEVEL_UP
 
+    def test_a_monster_reaches_a_player_who_stands_still(self):
+        """Issue #31: the monsters were sent to a player only when he moved,
+        so one that came near while he stood still attacked unseen. A
+        monster spawned next to a player who does not move must reach his
+        client, and its updates must keep coming."""
+        hero = self.player("still")
+        dm = self.player("dm", password=DM_PASS)
+        hero.pump(1.0)
+        before = set(hero.others)
+        hx, hy = hero.position
+        spawned = None
+        near = sorted(((dx, dy) for dx in range(-6, 7) for dy in range(-6, 7)
+                       if 2 <= abs(dx) + abs(dy) <= 8), key=lambda d: abs(d[0]) + abs(d[1]))
+        for dx, dy in near:
+            dm.texts.clear()
+            dm.command("dm_spawn 0 %d %d" % (hx + dx, hy + dy))
+            if dm.wait_for_text("[DM] ", 3) is None:
+                break
+            if any(t.startswith("[DM] Spawned") for t in dm.texts):
+                spawned = (hx + dx, hy + dy)
+                break
+        self.assertIsNotNone(spawned, "no free tile next to the player for dm_spawn: %r"
+                             % dm.texts[-3:])
+
+        def new_monsters():
+            return [i for i, e in hero.others.items()
+                    if i not in before and not e["is_player"] and not e["is_tombstone"]]
+        deadline = time.monotonic() + 3
+        while time.monotonic() < deadline and not new_monsters():
+            hero.pump(0.1)
+        self.assertTrue(new_monsters(), "the monster spawned at %s never reached a player "
+                        "standing at %s" % (spawned, (hx, hy)))
+        monster = hero.others[new_monsters()[0]]
+        updates = monster["updates"]
+        hero.pump(2.0)
+        self.assertGreaterEqual(monster["updates"] - updates, 3,
+                                "no updates of the monster for a player standing still")
+        self.assertEqual(hero.position, (hx, hy))
+
     def test_ipv4_clients_are_logged_as_ipv4(self):
         """The listening socket is dual-stack: an IPv4 peer must still be
         reported (and rate-limited) as a.b.c.d, not ::ffff:a.b.c.d."""

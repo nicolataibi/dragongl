@@ -502,22 +502,30 @@ static NPC *alloc_slot(Game *game, bool take_dead) {
     /*The search starts where the last one ended: a table that fills up is
      * not walked from the top at every spawn.*/
     NPC *dead = NULL;
-    for (int k = 0; k < MAX_NPCS; k++) {
+    NPC *found = NULL;
+    for (int k = 0; k < MAX_NPCS && !found; k++) {
         int i = (game->npc_alloc_hint + k) % MAX_NPCS;
         if (game->npcs[i].active) {
             continue;
         }
         if (game->npcs[i].template == NULL || game->npcs[i].respawn_timer < 0) {
             game->npc_alloc_hint = (i + 1) % MAX_NPCS;
-            return &game->npcs[i];
-        }
-        /*A full table takes the slot of a dead monster, never of a boss:
-         * a boss that does not come back seals its stairs for good.*/
-        if (take_dead && !dead && game->npcs[i].archetype != ARCH_BOSS) {
+            found = &game->npcs[i];
+        } else if (take_dead && !dead && game->npcs[i].archetype != ARCH_BOSS) {
+            /*A full table takes the slot of a dead monster, never of a
+             * boss: a boss that does not come back seals its stairs.*/
             dead = &game->npcs[i];
         }
     }
-    return dead;
+    if (!found) {
+        found = dead;
+    }
+    /*A new tenant: every client gets its full state, not the compact
+     * updates of an id it never saw (ignored, so it would stay unseen).*/
+    if (found) {
+        client_seen_forget_npc((int)(found - game->npcs));
+    }
+    return found;
 }
 
 NPC *npc_alloc(Game *game) {

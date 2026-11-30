@@ -496,7 +496,9 @@ static void send_nearby_players(Game *game, Client *c, int c_idx, int r2) {
  * the vision radius + 32 tiles (48 to 64). Sending the whole floor cost
  * ~450 KB per step on a full one, and the client discards what is beyond
  * its view anyway.*/
-void broadcast_nearby_entities(Client *c, Game *game) {
+/*How far around a player the entities are sent: past what he sees, so
+ * that a creature walking into his light is already known.*/
+static int nearby_radius(Client *c) {
     int radius = get_vision_radius(c) + 32;
     if (radius < 48) {
         radius = 48;
@@ -504,6 +506,11 @@ void broadcast_nearby_entities(Client *c, Game *game) {
     if (radius > 64) {
         radius = 64;
     }
+    return radius;
+}
+
+void broadcast_nearby_entities(Client *c, Game *game) {
+    int radius = nearby_radius(c);
     int c_idx = (int)(c - game->clients); /*c is always a member of game->clients*/
     if (c_idx < 0 || c_idx >= MAX_CLIENTS) {
         return;
@@ -512,6 +519,20 @@ void broadcast_nearby_entities(Client *c, Game *game) {
     send_nearby_npcs(c, c_idx, game, radius * radius);
     send_nearby_tombstones(game, c, radius * radius);
     send_nearby_players(game, c, c_idx, radius * radius);
+}
+
+void broadcast_npcs_every_round(Game *game) {
+    for (int i = 0; i < MAX_CLIENTS; i++) {
+        Client *c = &game->clients[i];
+        /*sock < 0: a character lingering after a disconnection.*/
+        if (!c->active || !c->authenticated || c->sock < 0 || c->floor_id < 0 ||
+            c->floor_id >= MAX_FLOORS) {
+            continue;
+        }
+        int radius = nearby_radius(c);
+        client_seen_maybe_reset(i, c->floor_id);
+        send_nearby_npcs(c, i, game, radius * radius);
+    }
 }
 
 void notify_player_left_floor(Game *game, Client *c, int old_floor) {

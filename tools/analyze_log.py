@@ -8,7 +8,8 @@ The server writes one line "[HH:MM:SS] [CATEGORY] text" on standard output
 standard input, and reports:
   - problems: WARNING and ERROR lines, failed saves, corrupted or
     unreadable saves, protocol violations, TLS failures, refused
-    connections, sanitizer reports, a start without a clean shutdown;
+    connections, sanitizer reports, a start without a clean shutdown, an
+    input with no line of a server log;
   - players: logins, new characters, wrong passwords and lockouts,
     disconnections by reason, deaths by cause, levels gained;
   - the server: starts and shutdowns, autosaves, the last [PERF] line.
@@ -139,6 +140,11 @@ def report(r, out):
     if r["lockouts"]:
         w("  lockouts after failed logins: %d\n" % r["lockouts"])
     problems = sum(r["problems"].values()) + len(r["sanitizer"])
+    if not r["categories"]:
+        # Not a clean log: no log at all.
+        problems += 1
+        w("PROBLEM: no line of a server log was read (journalctl without the rights to read "
+          "the system journal, or a server started by hand, whose log went to its terminal)\n")
     unclean = r["starts"] > r["shutdowns"] + 1
     if unclean:
         problems += 1
