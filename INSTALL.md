@@ -24,7 +24,7 @@ Pre-built RPM packages are available through Fedora COPR.
 
 ```bash
 # 1. Enable the COPR repository
-sudo dnf copr enable nicolataibi/dragongl
+sudo dnf copr enable ntaibi/dragon-gl
 
 # 2a. Player machine: the client
 sudo dnf install dragongl
