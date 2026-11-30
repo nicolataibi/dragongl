@@ -1,3 +1,33 @@
+* Mon Nov 30 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.30.01
+- FIX: a player who stood still did not see the monsters (#31). The
+  server sent the creatures around a player only when he logged in,
+  moved, died or cast some spells: standing still, he saw them frozen
+  where they were at his last step, and one that came near (a Body
+  Stealer respawning next to him, in the session of the players of the
+  candidate 2026.11.22.12) attacked unseen. Once a round, every player
+  now gets the creatures within the radius of his view: 12-byte records
+  for the ones he knows, the full state of the others
+  (broadcast_npcs_every_round). The load test of 64 clients is
+  unchanged (round p99 10.75 ms against 11.75 ms, command p99 48.5 ms
+  against 50.6 ms, on the same machine).
+- FIX: a slot of the NPC table given to a new creature kept, for every
+  client, the mark of the full state sent to its earlier tenant: the new
+  creature reached the clients in compact updates only, for an id they
+  never received, which they ignore. alloc_slot() now clears the mark
+  (client_seen_forget_npc), as ghost_slot() already did.
+- TOOLS: dragongl-analyze-log reports an input with no line of a server
+  log as a problem (status 1 with --strict) instead of "no problem
+  found": journalctl run without the rights to read the system journal,
+  or a server started by hand, whose log goes to its terminal.
+- TOOLS: the characters of tools/playtest.py go back for their two
+  newest tombstones at most (--graves); in the weekly soak they went
+  back for all of them and spent four hours on the first two floors.
+- TESTS: test_a_monster_reaches_a_player_who_stands_still (a monster
+  spawned next to a player who does not move reaches his client, and its
+  updates keep coming; it fails with the old server);
+  test_empty_log_is_a_problem. tests/integration/dglproto.py keeps the
+  other entities as the client does.
+
 * Sun Nov 29 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.29.01
 - TESTS: the characters of tools/playtest.py go back for their
   tombstones, as players do. After a death a character goes down again

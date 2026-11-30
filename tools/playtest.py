@@ -13,8 +13,10 @@ types (look, inventory, stats, spells, search, who, help...). After a
 death it goes back down for its tombstone, as a player does: on the floor
 of the death it walks next to its ghost and types 'retrieve', or onto the
 tombstone and types 'pickup' (the ghost of an earlier death is gone). A
-tombstone it cannot find in --grave-patience seconds on its floor is left;
-with --work the tombstones still to recover are kept for the next run.
+tombstone it cannot find in --grave-patience seconds on its floor is left,
+and so are the oldest ones past --graves (a character that dies faster than
+it walks back would otherwise spend the whole run near the stairs); with
+--work the tombstones still to recover are kept for the next run.
 
 Reported, and failing the run:
   - a command with no answer within --answer-timeout seconds;
@@ -123,7 +125,7 @@ class Bot(threading.Thread):
         self.blocked = set()  # tiles a step into failed, on this floor
         # The tombstones of its deaths still to recover, [floor, x, y] where
         # it was last seen alive (the tombstone is there or one step away).
-        self.graves = [list(g) for g in graves]
+        self.graves = [list(g) for g in graves][-args.graves:] if args.graves > 0 else []
         self.grave = None  # the one sought now: [floor, x, y]
         self.grave_spot = None  # the tile of its tombstone, once seen
         self.grave_until = 0.0  # given up after this
@@ -376,6 +378,9 @@ class Bot(threading.Thread):
                 self.blocked.clear()
                 if floor and pos is not None:  # no tombstone in town
                     self.graves.append([floor, pos[0], pos[1]])
+                while len(self.graves) > self.args.graves:  # the oldest are left
+                    self.graves.pop(0)
+                    self.abandoned += 1
                 self.grave = self.grave_spot = None
             elif ("You have recovered your items from the tombstone" in t
                   or "only PART of your belongings" in t):
@@ -407,6 +412,8 @@ def main():
     ap.add_argument("--answer-timeout", type=float, default=5.0)
     ap.add_argument("--grave-patience", type=float, default=120.0,
                     help="seconds on the floor of a tombstone to find it, then it is left")
+    ap.add_argument("--graves", type=int, default=2,
+                    help="tombstones a character goes back for at most, the newest ones")
     ap.add_argument("--keep", action="store_true", help="keep the working directory")
     ap.add_argument("--work", metavar="DIR",
                     help="working directory, created if missing and kept: a run on the DIR of "

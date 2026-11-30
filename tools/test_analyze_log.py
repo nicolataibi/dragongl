@@ -64,6 +64,15 @@ class AnalyzeLogTest(unittest.TestCase):
         self.assertIn("stopped without one", out)
         self.assertEqual(problems, 6, out)
 
+    def test_empty_log_is_a_problem(self):
+        """An empty input (journalctl run without the rights to read the
+        system journal) is not a clean log."""
+        for text in ("", "Hint: You are currently not seeing messages from other users.\n"):
+            r, problems, out = run(text)
+            self.assertEqual(problems, 1, out)
+            self.assertIn("no line of a server log was read", out)
+            self.assertNotIn("no problem found", out)
+
     def test_strict_status(self):
         fd, path = tempfile.mkstemp(suffix=".log")
         try:

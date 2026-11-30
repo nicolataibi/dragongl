@@ -34,6 +34,10 @@ void send_detailed_state(Game *game, Client *c);
 void broadcast_spell_vfx(Game *game, int sx, int sy, int tx, int ty, int vfx_type, float r, float g,
                          float b, int floor_id);
 void broadcast_nearby_entities(Client *c, Game *game);
+/* The monsters around every player, once a round: a player who stands
+ * still sees them move and sees the ones that come near (issue #31). The
+ * ones he knows as 12-byte records, the others in full.*/
+void broadcast_npcs_every_round(Game *game);
 /* Tell all clients on old_floor that c left it (hp<=0 removal message).
  * Call it whenever a player's floor_id changes (stairs, teleport, ...).*/
 void notify_player_left_floor(Game *game, Client *c, int old_floor);

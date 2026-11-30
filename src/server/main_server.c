@@ -364,6 +364,7 @@ static void run_server(int s_sock, int epoll_fd, Client *clients, Game *game) {
         if (tick_acc_ms > MAX_TICK_CATCHUP_MS) {
             tick_acc_ms = MAX_TICK_CATCHUP_MS; /*drop the excess, never fast-forward*/
         }
+        bool rounds_played = tick_acc_ms >= TICK_MS;
         while (tick_acc_ms >= TICK_MS) {
             uint64_t round_start_us = metrics_now_us();
             update_world(clients, game);
@@ -373,6 +374,9 @@ static void run_server(int s_sock, int epoll_fd, Client *clients, Game *game) {
                 log_performance(false);
                 metrics_window_reset();
             }
+        }
+        if (rounds_played) {
+            broadcast_npcs_every_round(game);
         }
         /*Write what the kernel accepts, remove the clients marked for removal
      * (their "left floor" notices are queued for the others), write again,

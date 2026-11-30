@@ -148,6 +148,10 @@ class Client:
         self.is_new = None    # MSG_WELCOME: the character was just created
         self.closed_by_peer = False
         self.combat_events = []  # (kind, entity_id, amount)
+        # The other entities, as the real client keeps them: id -> {x, y,
+        # hp, is_player, is_tombstone, updates}. A full MSG_STATE adds one
+        # (hp <= 0 removes it); MSG_ENTITY_UPDATE moves the known ones only.
+        self.others = {}
 
     # --- sending ---------------------------------------------------------
     def login(self, username, password, server_pass):
@@ -243,6 +247,19 @@ class Client:
                 if m["entity_id"] == self.entity_id:
                     self.position = (m["x"], m["y"])
                     self.floor_id = m["floor_id"]
+                elif m["hp"] <= 0:
+                    self.others.pop(m["entity_id"], None)
+                else:
+                    self.others[m["entity_id"]] = {
+                        "x": m["x"], "y": m["y"], "hp": m["hp"], "updates": 0,
+                        "is_player": bool(m["is_player"]),
+                        "is_tombstone": bool(m["is_tombstone"])}
+            elif msg_type == MSG_ENTITY_UPDATE:
+                for rec in m["recs"]:
+                    known = self.others.get(rec["entity_id"])
+                    if known is not None:
+                        known.update(x=rec["x"], y=rec["y"], hp=rec["hp"])
+                        known["updates"] += 1
             elif msg_type == MSG_TEXT:
                 self.texts.append(m["text"])
             elif msg_type == MSG_AUTH_FAIL:
