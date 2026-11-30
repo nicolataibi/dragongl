@@ -1,4 +1,4 @@
-* Mon Nov 30 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.30.02
+* Mon Nov 30 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.30.03
 - FIX: down the stairs, the creatures around the arrival stayed unseen
   for the whole stay on the floor (#31, still reported with
   2026.11.30.01). After a step the server sent the nearby creatures
@@ -9,7 +9,11 @@
   updates, which the client ignores for an id it does not know. The own
   state now goes first (player_move), as after a death and a teleport.
 - SERVER: the first line of the log gives the version: "Starting Dragon
-  GL Server 2026.11.30.02...".
+  GL Server 2026.11.30.03...".
+- RELEASE: the tag 2026.11.30.02 was pushed by mistake on a commit
+  outside main (with a stray notes.md); its release job was cancelled
+  and nothing was published. The same change is released as
+  2026.11.30.03.
 - TESTS: test_the_monsters_of_a_new_floor_reach_the_player (down the
   stairs of the town, the creatures of floor 1 are known to the player;
   it fails with 2026.11.30.01). tests/integration/dglproto.py keeps the
