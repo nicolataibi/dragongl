@@ -1,3 +1,21 @@
+* Mon Nov 30 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.30.02
+- FIX: down the stairs, the creatures around the arrival stayed unseen
+  for the whole stay on the floor (#31, still reported with
+  2026.11.30.01). After a step the server sent the nearby creatures
+  before the player's own state: on the stairs those of the new floor
+  reached the client while it still knew the old floor, and the client
+  keeps the creatures of its own floor only, so it dropped them; the
+  server had marked them as sent in full and went on with compact
+  updates, which the client ignores for an id it does not know. The own
+  state now goes first (player_move), as after a death and a teleport.
+- SERVER: the first line of the log gives the version: "Starting Dragon
+  GL Server 2026.11.30.02...".
+- TESTS: test_the_monsters_of_a_new_floor_reach_the_player (down the
+  stairs of the town, the creatures of floor 1 are known to the player;
+  it fails with 2026.11.30.01). tests/integration/dglproto.py keeps the
+  creatures of the floor of the own state only, as src/client/net_thread.c
+  does.
+
 * Mon Nov 30 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.30.01
 - FIX: a player who stood still did not see the monsters (#31). The
   server sent the creatures around a player only when he logged in,
