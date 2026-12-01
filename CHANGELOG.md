@@ -1,4 +1,4 @@
-* Thu Dec 01 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.01.01
+* Tue Dec 01 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.01.01
 - docs: revamp class sanctuary artwork. Documentation only.
 
 * Mon Nov 30 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.30.04
