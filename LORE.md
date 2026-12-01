@@ -4601,23 +4601,23 @@ This approach ensures the server remains highly responsive and performant even u
 
 ### Act I: Preparation and First Steps
 
-<img src='readme_assets/adventure1/01.png' width='400'>
+<img src='readme_assets/adventure1/01.png' width='800'>
 
 * **Chapter 1: The Sanctuary at Floor Zero.** Kaelen, an ambitious Mage, arrives at the magic sanctuary on Floor 0, the last bastion of safety for adventurers. Before facing the abyss, he studies the map of the complex and heads to the *Drunken Dragon* tavern to stock up on rations, which are essential for managing the hunger bar and avoiding lethal Starvation damage.
 
-<img src='readme_assets/adventure1/02.png' width='400'>
+<img src='readme_assets/adventure1/02.png' width='800'>
 
 * **Chapter 2: The First Grimoire.** At *The Arcane Library*, Kaelen invests 10,000 gp to purchase the *Novice Arcane Book*. Using the dedicated study command to decipher the tome, he learns his first spells: *Fire Bolt* for ranged damage and *Mending* to repair worn-out equipment.
 
-<img src='readme_assets/adventure1/03.png' width='400'>
+<img src='readme_assets/adventure1/03.png' width='800'>
 
 * **Chapter 3: The Darkness of the Upper Levels.** Crossing the portal, the descent begins on floors 1 through 9. The environment is infested with devious Goblins. Kaelen activates the HUD to monitor enemies and casts *Create Bonfire* to illuminate the darkness, using the heat to terrorize the creatures and facilitate combat.
 
-<img src='readme_assets/adventure1/04.png' width='400'>
+<img src='readme_assets/adventure1/04.png' width='800'>
 
 * **Chapter 4: The Spider Nest.** On Floor 13, Kaelen enters a *Spider Nest*, a nauseating cave covered in ash, muddy sludge, and thick cocoons of web. Here, he must calibrate his fire magic to burn the webs blocking the path without setting the entire environment on fire, risking suffocation from the smoke.
 
-<img src='readme_assets/adventure1/05.png' width='400'>
+<img src='readme_assets/adventure1/05.png' width='800'>
 
 * **Chapter 5: The Wanderer and the Alliance.** Exhausted, he meets the *Hidden Alchemist*, a wandering merchant. He barters the *Common* and *Uncommon* grade loot he collected to obtain rare healing elixirs. Shortly after, he saves a Cleric from an *Explosive Gas Vein* that would have leveled the corridor; in gratitude, the two form a mutual aid pact.
 
@@ -4625,23 +4625,23 @@ This approach ensures the server remains highly responsive and performant even u
 
 ### Act II: The Intermediate Depths
 
-<img src='readme_assets/adventure1/06.png' width='400'>
+<img src='readme_assets/adventure1/06.png' width='800'>
 
 * **Chapter 6: The Art of Survival.** The group's hunger reaches 1600, inflicting the "Weak" status. They barricade themselves in a secure room using the door-closing command; they light a makeshift fire and consume high-quality rations, fully restoring their exhausted spell slots.
 
-<img src='readme_assets/adventure1/07.png' width='400'>
+<img src='readme_assets/adventure1/07.png' width='800'>
 
 * **Chapter 7: The Cursed Crypt.** Exploring a grim *Mausoleum* with muddy, unstable ground, they are surrounded by packs of undead Ghouls. The Cleric uses his *Breviary of Faith* to raise divine barriers, allowing Kaelen to cast *Shatter* with surgical precision, causing stone tombstones to collapse onto the undead.
 
-<img src='readme_assets/adventure1/08.png' width='400'>
+<img src='readme_assets/adventure1/08.png' width='800'>
 
 * **Chapter 8: The Greenskin Horde.** On floors 30-40, they stumble into a *Deserted Arena* where bands of organized Orcs await their prey. Kaelen uses the environment to his advantage, creating magic barriers to separate the leaders from the grunts, allowing the Cleric to strike with spells of pure light.
 
-<img src='readme_assets/adventure1/09.png' width='400'>
+<img src='readme_assets/adventure1/09.png' width='800'>
 
 * **Chapter 9: A New Companion in the Forge.** In a *Dwarven Forge* characterized by streams of boiling lava, they find a Paladin fighting alone. The Paladin, bound by strict *Oaths* of protection, integrates his physical defense with Kaelen's magic, creating an almost impenetrable frontline.
 
-<img src='readme_assets/adventure1/10.png' width='400'>
+<img src='readme_assets/adventure1/10.png' width='800'>
 
 * **Chapter 10: The Slime Ambush.** In a neon-green *Slime Pool* room, they are attacked by creatures of the *Slime Lineage*. The enemies multiply by halving their HP whenever they are hit, forcing Kaelen to use massive area-of-effect damage spells to eliminate them simultaneously and avoid being overwhelmed by numbers.
 
@@ -4649,23 +4649,23 @@ This approach ensures the server remains highly responsive and performant even u
 
 ### Act III: Danger and Power
 
-<img src='readme_assets/adventure1/11.png' width='400'>
+<img src='readme_assets/adventure1/11.png' width='800'>
 
 * **Chapter 11: The Cold of the Tomb.** On Floor 60, in a *Frozen Tomb*, the Paladin triggers a *Stone Tomb* trap and remains trapped in a 3x3 perimeter. Kaelen must balance mana consumption to heat the environment while casting transmutation spells to crumble the rock before his ally freezes.
 
-<img src='readme_assets/adventure1/12.png' width='400'>
+<img src='readme_assets/adventure1/12.png' width='800'>
 
 * **Chapter 12: Black Market and Secrets.** They meet the *Shadow Dealer*, a seller who only accepts items imbued with dark magic. Kaelen trades a cursed ring found on floor 50 for the *Arcanist's Code* (*Very Rare* rarity), gaining access to forbidden mass destruction magic.
 
-<img src='readme_assets/adventure1/13.png' width='400'>
+<img src='readme_assets/adventure1/13.png' width='800'>
 
 * **Chapter 13: The Vampire Dominion.** Beyond Floor 70, the darkness is thick. The Vampire Lords strike, inflicting the *Bleeding* condition, which constantly drains HP. The Cleric must keep a protection circle active, while Kaelen uses the new *Code* to dispel the shadows that heal the enemies.
 
-<img src='readme_assets/adventure1/14.png' width='400'>
+<img src='readme_assets/adventure1/14.png' width='800'>
 
 * **Chapter 14: Epic Loot.** Defeating a massive Troll that guarded an ancient chest, the group obtains an *Epic* (Tier 6) weapon. The object emits an aura that reduces the mana cost of spells, marking a tactical turning point for the adventure.
 
-<img src='readme_assets/adventure1/15.png' width='400'>
+<img src='readme_assets/adventure1/15.png' width='800'>
 
 * **Chapter 15: The Betrayal of Steel.** Wear and tear degrades their equipment: armors become *Rusty* and lose defensive value due to constant combat. They are forced to stop for a repair session: Kaelen uses *Mending*, but they must also spend significant gold to purchase quality materials from the remnants of their loot.
 
@@ -4673,19 +4673,19 @@ This approach ensures the server remains highly responsive and performant even u
 
 ### Act IV: The Final Abyss
 
-<img src='readme_assets/adventure1/16.png' width='400'>
+<img src='readme_assets/adventure1/16.png' width='800'>
 
 * **Chapter 16: The Artifact of Light.** In a *Treasure Vault* that glows with purple crystals, Kaelen finds the *Staff of the Dawn*. This legendary, indestructible weapon not only enhances fire spells but emits perpetual light that weakens any creature of darkness.
 
-<img src='readme_assets/adventure1/17.png' width='400'>
+<img src='readme_assets/adventure1/17.png' width='800'>
 
 * **Chapter 17: The Chaos Rift.** They cross the *Chaos Rift*, a zone where the laws of physics collapse. Lava and ice coexist in magical vortices; Kaelen must constantly cast elemental protection spells to prevent their bodies from undergoing unstable magical alterations.
 
-<img src='readme_assets/adventure1/18.png' width='400'>
+<img src='readme_assets/adventure1/18.png' width='800'>
 
 * **Chapter 18: The Last Grimoire.** They find *The Archmage's Legacy*, an *Artifact*-level tome. While studying it during a frantic break, Kaelen learns *Reality Manipulation*, a spell capable of bending space to avoid fatal damage, but at a very high mana cost.
 
-<img src='readme_assets/adventure1/19.png' width='400'>
+<img src='readme_assets/adventure1/19.png' width='800'>
 
 * **Chapter 19: The Last Prayer.** At the gates of Floor 100, the group is exhausted. The Cleric performs a sacrificial rite, donating 100 XP to invoke a divine blessing that purifies the group of accumulated curses and regenerates 25% of their HP.
 
