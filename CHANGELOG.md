@@ -1,3 +1,6 @@
+* Tue Dec 01 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.01.01
+- docs: revamp class sanctuary artwork. Documentation only.
+
 * Mon Nov 30 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.30.04
 - DOCS: the COPR project is ntaibi/dragon-gl: README.md (the badge and
   the dnf command), INSTALL.md and docs/RELEASING.md named a project
